@@ -1,0 +1,75 @@
+#topic-title:has(.topic-ai-metric-badges) {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+
+  > .title-wrapper {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  > .plugin-outlet {
+    flex: 0 0 auto;
+    margin-inline-start: auto;
+  }
+}
+
+.topic-ai-metric-badges {
+  display: flex;
+  flex: none;
+  gap: 4px;
+  align-items: center;
+  padding-top: 0.2em;
+}
+
+.topic-ai-metric-badge {
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 5px;
+  font-size: 1.05em;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.topic-ai-metric-badge--score-zero {
+  background-color: #fff;
+  color: #000;
+}
+
+.topic-ai-metric-badge--score-one {
+  background-color: #d3d3d3;
+  color: #000;
+}
+
+.topic-ai-metric-badge--management.topic-ai-metric-badge--score-high {
+  background-color: #812a8f;
+  color: #fff;
+}
+
+.topic-ai-metric-badge--mitigation.topic-ai-metric-badge--score-high {
+  background-color: #a21111;
+  color: #fff;
+}
+
+.topic-ai-metric-badge--creation.topic-ai-metric-badge--score-high {
+  background-color: #1474d7;
+  color: #fff;
+}
+
+.topic-ai-metric-badge--writing.topic-ai-metric-badge--score-high {
+  background-color: #d79414;
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  #topic-title:has(.topic-ai-metric-badges) {
+    flex-wrap: wrap;
+  }
+
+  #topic-title:has(.topic-ai-metric-badges) > .plugin-outlet {
+    margin-inline-start: auto;
+  }
+}

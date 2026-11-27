@@ -1,0 +1,207 @@
+{
+  "name": "Addon AI Metric",
+  "nodes": [
+    {
+      "id": "e2906201-1506-4b28-9263-52e14a142611",
+      "type": "action:code",
+      "typeVersion": "1.0",
+      "name": "Code",
+      "parameters": {
+        "code": "const raw = $input.item.json.post?.raw;\n\nif (typeof raw !== 'string') {\n  throw new Error('Expected post.raw to be a string');\n}\n\nconst lines = raw.replace(/\\r\\n?/g, '\\n').split('\\n');\n\nfunction section(label, optional = false) {\n  const matches = [];\n\n  for (let i = 0; i < lines.length; i++) {\n    if (lines[i].trim() === `### ${label}`) matches.push(i);\n  }\n\n  if (matches.length === 0 && optional) return null;\n  if (matches.length !== 1) {\n    throw new Error(`Expected exactly one section titled \"${label}\"`);\n  }\n\n  const start = matches[0] + 1;\n  let end = start;\n\n  while (end < lines.length && !/^#{1,6}\\s/.test(lines[end])) end++;\n\n  return lines.slice(start, end).map(line => line.trim()).filter(Boolean);\n}\n\nfunction sectionText(label) {\n  const matches = [];\n\n  for (let i = 0; i < lines.length; i++) {\n    if (lines[i].trim() === `### ${label}`) matches.push(i);\n  }\n\n  if (matches.length !== 1) {\n    throw new Error(`Expected exactly one section titled \"${label}\"`);\n  }\n\n  let end = matches[0] + 1;\n  while (end < lines.length && !/^#{1,6}\\s/.test(lines[end])) end++;\n\n  return lines.slice(matches[0] + 1, end).join('\\n').trim();\n}\n\nfunction selectedChoice(label, choices) {\n  const answers = section(label);\n\n  if (answers.length !== 1) {\n    throw new Error(`\"${label}\" must have exactly one selected choice`);\n  }\n\n  const score = choices.indexOf(answers[0]);\n\n  if (score === -1) {\n    throw new Error(`Invalid choice in \"${label}\": ${answers[0]}`);\n  }\n\n  return score;\n}\n\nfunction isChecked(label) {\n  const answers = section(label, true);\n\n  // Discourse may omit the entire section when the checkbox is unchecked.\n  if (answers === null || answers.length === 0) return false;\n  if (answers.length === 1 && answers[0].toLowerCase() === 'on') return true;\n  if (answers.length === 1 && answers[0].toLowerCase() === 'off') return false;\n\n  throw new Error(`Expected \"${label}\" to be \"on\", \"off\", or omitted`);\n}\n\nconst addonLabel = [\n  'Add-On Description, Links, and Image',\n  'Add-On Description, Links, and Images',\n].find(label => lines.some(line => line.trim() === `### ${label}`));\n\nif (!addonLabel) {\n  throw new Error('The add-on description section is missing');\n}\n\nconst addon_content = sectionText(addonLabel);\n\nif (!addon_content) {\n  throw new Error('The add-on description is required');\n}\n\nif (!isChecked('By checking this box, you certify that you have tested this code in Blender')) {\n  throw new Error('The Blender testing certification must be checked');\n}\n\nconst management = selectedChoice('What role did AI/LLMs play in decision making?', [\n  'An AI made no decisions and a human reviewed all AI input, if any',\n  'An AI was allowed to make decisions or undirected changes',\n  'An AI acted in a management capacity or was unreviewed by a human',\n]);\n\nconst writingChoice = selectedChoice('What role did AI play in writing documentation or post copy?', [\n  'No AI was used in writing, editing, or translating any documentation or copy',\n  'A human wrote documentation and copy with AI editing tools making technical improvements only or translations',\n  'A human wrote the content, sought creative input from an AI',\n  'A human wrote the content, sought creative input and used AI editing tools making technical improvements only or translations',\n  'Contains AI-generated text',\n]);\n\nconst mitigationChoice = selectedChoice('What mitigations were taken while/if using AI?', [\n  'No AI was used',\n  'Local AI models running on local hardware were used exclusively',\n  'Ethically-trained or non-frontier models were used sparingly',\n  'Ethically-trained or non-frontier models were used extensively',\n  'Frontier models were used',\n]);\n\nconst codingChoice = selectedChoice('What role did AI play in code creation?', [\n  'Code was created by a human in a non-AI code editor (i.e. Notepad, Sublime Text)',\n  'Code was created by a human in a code editor with AI built-in (i.e. VS Code)',\n  'Code was created by a human using AI assistance',\n  'Code was agentically or entirely created by AI',\n]);\n\nconst metrics_mitigation =\n  mitigationChoice + (isChecked('Were any paid subscriptions for AI used in this project?') ? 1 : 0);\nconst metrics_management = [0, 3, 5][management];\nconst metrics_writing = [0, 1, 2, 3, 5][writingChoice];\nconst metrics_creation =\n  codingChoice +\n  (isChecked('Were the functions and UI of this add-on ideated by a human without AI input?') ? 0 : 1);\n\nreturn {\n  json: {\n    ...$input.item.json,\n    addon_content,\n    metrics_mitigation,\n    metrics_management,\n    metrics_writing,\n    metrics_creation,\n  },\n};",
+        "mode": "runOnceForAllItems"
+      },
+      "credentials": {},
+      "webhookId": null,
+      "position": {
+        "x": 378,
+        "y": 75
+      },
+      "notes": "",
+      "notesInFlow": false,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "e6087a81-f5aa-4029-a7d7-86cf3f01eb1d",
+      "type": "action:post",
+      "typeVersion": "1.0",
+      "name": "Post",
+      "parameters": {
+        "raw": "={{ $(\"Post created\").first().json.user.username }} self-reported the following AI usage metrics for this add-on:\nWriting: {{ $json.metrics_writing }}\nCreation: {{ $json.metrics_creation }}\nManagement: {{ $json.metrics_management }}\nMitigation: {{ $json.metrics_mitigation }}\n\nSee our AI usage metrics guide for more information. ",
+        "order": "latest",
+        "status": "any",
+        "whisper": false,
+        "topic_id": "={{ $(\"Post created\").first().json.topic.id }}",
+        "operation": "create",
+        "post_type": "regular",
+        "author_username": "system",
+        "exact_category_match": false,
+        "reply_to_post_number": "=",
+        "bypass_permission_checks": false
+      },
+      "credentials": {},
+      "webhookId": null,
+      "position": {
+        "x": 528,
+        "y": 0
+      },
+      "notes": "",
+      "notesInFlow": false,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "d7c05de7-2532-4010-981c-32a11218c81c",
+      "type": "action:post",
+      "typeVersion": "1.0",
+      "name": "Post 1",
+      "parameters": {
+        "raw": "={{ $json.addon_content }}",
+        "order": "latest",
+        "status": "any",
+        "post_id": "={{ $(\"Post created\").first().json.post.id }}",
+        "operation": "edit",
+        "post_type": "regular",
+        "editor_username": "system",
+        "exact_category_match": false
+      },
+      "credentials": {},
+      "webhookId": null,
+      "position": {
+        "x": 528,
+        "y": 135
+      },
+      "notes": "",
+      "notesInFlow": false,
+      "alwaysOutputData": false
+    },
+    {
+      "id": "6dab01b3-18de-4eed-b911-596b89f375a6",
+      "type": "trigger:post_created",
+      "typeVersion": "1.0",
+      "name": "Post created",
+      "parameters": {
+        "post_type": "regular",
+        "topic_ids": [],
+        "topic_type": "topics",
+        "category_ids": [
+          13
+        ],
+        "include_subcategories": true
+      },
+      "credentials": {},
+      "webhookId": null,
+      "position": {
+        "x": 0,
+        "y": 75
+      },
+      "notes": "",
+      "notesInFlow": false,
+      "alwaysOutputData": true
+    },
+    {
+      "id": "ced3c88a-e9d1-487f-807c-144edc723ab8",
+      "type": "condition:filter",
+      "typeVersion": "1.0",
+      "name": "Filter",
+      "parameters": {
+        "combinator": "and",
+        "conditions": [
+          {
+            "id": "c67d4832-31aa-453e-9cf5-141bd79cd6a6",
+            "operator": {
+              "type": "number",
+              "operation": "equals",
+              "singleValue": false
+            },
+            "leftValue": "={{ $json.topic.first_post_id }}",
+            "rightValue": "={{ $json.post.id }}"
+          }
+        ]
+      },
+      "credentials": {},
+      "webhookId": null,
+      "position": {
+        "x": 150,
+        "y": 75
+      },
+      "notes": "",
+      "notesInFlow": false,
+      "alwaysOutputData": false
+    }
+  ],
+  "connections": {
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Post",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Post 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Post created": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {},
+  "variables": [
+    {
+      "key": "original_post_content",
+      "description": "",
+      "variable_type": "string",
+      "type_options": {}
+    },
+    {
+      "key": "metrics_management",
+      "description": "",
+      "variable_type": "integer",
+      "type_options": {}
+    },
+    {
+      "key": "metrics_mitigation",
+      "description": "",
+      "variable_type": "integer",
+      "type_options": {}
+    },
+    {
+      "key": "metrics_creation",
+      "description": "",
+      "variable_type": "integer",
+      "type_options": {}
+    },
+    {
+      "key": "metrics_writing",
+      "description": "",
+      "variable_type": "integer",
+      "type_options": {}
+    }
+  ],
+  "staticData": {}
+}

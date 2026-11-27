@@ -1,0 +1,5 @@
+en:
+  theme_metadata:
+    description: Shows AI metric score badges beside topic titles in a configured category.
+  settings:
+    metrics_category_id: Category ID where the metric badges should appear. Set to 0 to disable.

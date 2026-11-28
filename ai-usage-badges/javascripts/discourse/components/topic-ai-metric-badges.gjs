@@ -1,10 +1,15 @@
 import Component from "@glimmer/component";
 
-const SCORE_LABELS = ["Writing", "Creation", "Management", "Mitigation"];
+const SCORE_LABELS = [
+  ["Writing", "writing"],
+  ["Code Creation", "creation", "Creation"],
+  ["Management", "management"],
+  ["Mitigation", "mitigation"],
+];
 const DISPLAY_ORDER = [
   ["management", "Management", "clipboard-list"],
   ["mitigation", "Mitigation", "leaf"],
-  ["creation", "Creation", "keyboard"],
+  ["creation", "Code Creation", "keyboard"],
   ["writing", "Writing", "notebook-pen"],
 ];
 
@@ -29,16 +34,17 @@ function postText(post) {
 function parseScores(text) {
   const scores = {};
 
-  for (const label of SCORE_LABELS) {
+  for (const [label, metric, legacyLabel] of SCORE_LABELS) {
+    const labelPattern = legacyLabel ? `(?:${label}|${legacyLabel})` : label;
     const matches = [
-      ...text.matchAll(new RegExp(`^\\s*${label}\\s*:\\s*([0-5])\\s*$`, "gim")),
+      ...text.matchAll(new RegExp(`^\\s*${labelPattern}\\s*:\\s*([0-5])\\s*$`, "gim")),
     ];
 
     if (matches.length !== 1) {
       return null;
     }
 
-    scores[label.toLowerCase()] = Number(matches[0][1]);
+    scores[metric] = Number(matches[0][1]);
   }
 
   return scores;

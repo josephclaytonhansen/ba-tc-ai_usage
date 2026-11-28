@@ -15,7 +15,7 @@
 }
 
 .topic-ai-metric-badges {
-  display: flex;
+  display: inline-flex;
   flex: none;
   gap: 4px;
   align-items: center;
@@ -24,14 +24,27 @@
 
 .topic-ai-metric-badge {
   display: inline-flex;
-  width: 26px;
+  width: 46px;
   height: 26px;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding-inline: 5px;
+  box-sizing: border-box;
   border-radius: 5px;
   font-size: 1.05em;
   font-weight: 700;
   line-height: 1;
+}
+
+.topic-ai-metric-badge__icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.topic-ai-metric-badge__value {
+  flex: none;
 }
 
 .topic-ai-metric-badge--score-zero {

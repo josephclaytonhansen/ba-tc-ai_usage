@@ -1,0 +1,83 @@
+- type: composer
+  id: post-copy
+  attributes:
+    label: "Add-On Description, Links, and Images"
+  validations:
+    required: true
+    
+- type: multi-select
+  id: quality-check
+  choices:
+    - "No AI/AI made no decisions and a human reviewed all AI input"
+    - "AI made decisions, the output was reviewed by a human"
+    - "AI acted in a management capacity or was unreviewed by a human"
+  attributes:
+    none_label: "Select an item"
+    label: "What role did AI/LLMs play in quality control?"
+  validations:
+    required: true
+    
+- type: multi-select
+  id: communications
+  choices:
+    - "No AI was used"
+    - "A human created non-code content; AI made edits or translations"
+    - "A human made non-code content, sought creative input from AI"
+    - "A human made non-code content, AI made edits and creative contributions"
+    - "Contains purely AI-generated content"
+  attributes:
+    none_label: "Select an item"
+    label: "What role did AI play in creating non-code content (documentation, copy, images, tutorials)?"
+  validations:
+    required: true
+
+- type: multi-select
+  id: ethical-concerns
+  choices:
+    - "No AI was used"
+    - "Local AI models running on local hardware were used exclusively"
+    - "Ethically-trained or non-frontier models were used sparingly"
+    - "Ethically-trained or non-frontier models were used extensively"
+    - "Frontier models were used"
+  attributes:
+    none_label: "Select an item"
+    label: "What mitigations were taken while/if using AI?"
+  validations:
+    required: true
+    
+- type: checkbox
+  id: mitigations-subscriptions
+  attributes:
+    label: "Were any paid subscriptions for AI used in this project?"
+  validations:
+    required
+
+- type: multi-select
+  id: coding
+  choices:
+    - "Code was created by a human in a non-AI code editor"
+    - "Code was created by a human in an AI-assisted code editor"
+    - "Code was created mainly by a human using AI assistance"
+    - "Code creation is split 50/50 between human and AI"
+    - "Code was created mainly by AI"
+  attributes:
+    none_label: "Select an item"
+    label: "What role did AI play in code creation?"
+  validations:
+    required: true
+
+
+- type: checkbox
+  id: coding-ideated
+  attributes:
+    label: "Were the functions and UI of this add-on ideated by a human without AI input?"
+  validations:
+    required
+
+
+- type: checkbox
+  id: tested
+  attributes:
+    label: "By checking this box, you certify that you have tested this code in Blender"
+  validations:
+    required: true

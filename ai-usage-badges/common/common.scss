@@ -14,11 +14,26 @@
   }
 }
 
+.topic-ai-metric-badge-group,
 .topic-ai-metric-badges {
   display: inline-flex;
   flex: none;
   gap: 4px;
   align-items: center;
+}
+
+.topic-ai-metric-badge-group {
+  gap: 6px;
+}
+
+.topic-ai-metric-badge-label {
+  color: var(--primary-medium);
+  font-size: 0.85em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.topic-ai-metric-badges {
   padding-top: 0.2em;
 }
 
@@ -57,23 +72,23 @@
   color: #000;
 }
 
-.topic-ai-metric-badge--management.topic-ai-metric-badge--score-high {
-  background-color: #812a8f;
-  color: #fff;
-}
-
-.topic-ai-metric-badge--mitigation.topic-ai-metric-badge--score-high {
-  background-color: #a21111;
-  color: #fff;
-}
-
-.topic-ai-metric-badge--creation.topic-ai-metric-badge--score-high {
+.topic-ai-metric-badge--product.topic-ai-metric-badge--score-high {
   background-color: #1474d7;
   color: #fff;
 }
 
-.topic-ai-metric-badge--writing.topic-ai-metric-badge--score-high {
+.topic-ai-metric-badge--communication.topic-ai-metric-badge--score-high {
   background-color: #d79414;
+  color: #fff;
+}
+
+.topic-ai-metric-badge--quality-check.topic-ai-metric-badge--score-high {
+  background-color: #2e7d32;
+  color: #fff;
+}
+
+.topic-ai-metric-badge--ethical-concerns.topic-ai-metric-badge--score-high {
+  background-color: #a21111;
   color: #fff;
 }
 

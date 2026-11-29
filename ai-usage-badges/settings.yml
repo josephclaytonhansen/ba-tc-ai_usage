@@ -2,3 +2,7 @@ metrics_category_id:
   type: integer
   default: 0
   min: 0
+
+ai_usage_metrics_faq:
+  type: string
+  default: ""

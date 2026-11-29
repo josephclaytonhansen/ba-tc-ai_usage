@@ -29,7 +29,8 @@
 .topic-ai-metric-badge-label {
   color: var(--primary-medium);
   font-size: 0.85em;
-  font-weight: 500;
+  font-weight: 700;
+  line-height: 1;
   white-space: nowrap;
 }
 
@@ -47,9 +48,15 @@
   padding-inline: 5px;
   box-sizing: border-box;
   border-radius: 5px;
+  color: inherit;
   font-size: 1.05em;
   font-weight: 700;
   line-height: 1;
+  text-decoration: none;
+}
+
+.topic-ai-metric-badge[href] {
+  cursor: pointer;
 }
 
 .topic-ai-metric-badge__icon {

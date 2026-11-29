@@ -3,3 +3,4 @@ en:
     description: Shows AI metric score badges beside topic titles in a configured category.
   settings:
     metrics_category_id: Category ID where the metric badges should appear. Set to 0 to disable.
+    ai_usage_metrics_faq: URL for the AI Usage Metrics FAQ. Badge buttons link to this page when set.

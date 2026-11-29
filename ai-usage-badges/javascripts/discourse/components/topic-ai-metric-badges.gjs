@@ -70,6 +70,11 @@ function scoreClass(score) {
 }
 
 export default class TopicAiMetricBadges extends Component {
+  get faqUrl() {
+    const url = settings.ai_usage_metrics_faq?.trim();
+    return url || null;
+  }
+
   get topic() {
     return this.args.outletArgs?.model ?? this.args.outletArgs?.topic;
   }
@@ -115,8 +120,9 @@ export default class TopicAiMetricBadges extends Component {
         <span class="topic-ai-metric-badge-label">AI Usage:</span>
         <span class="topic-ai-metric-badges">
           {{#each this.badges as |badge|}}
-            <span
+            <a
               class={{badge.className}}
+              href={{this.faqUrl}}
               title="{{badge.label}}: {{badge.value}}"
               aria-label="{{badge.label}}: {{badge.value}}"
             >
@@ -151,7 +157,7 @@ export default class TopicAiMetricBadges extends Component {
                 {{/if}}
               </svg>
               <span class="topic-ai-metric-badge__value">{{badge.value}}</span>
-            </span>
+            </a>
           {{/each}}
         </span>
       </span>

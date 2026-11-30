@@ -70,9 +70,7 @@
 - type: checkbox
   id: coding-ideated
   attributes:
-    label: "Were the functions and UI of this add-on ideated by a human without AI input?"
-  validations:
-    required
+    label: "Were the functions and UI of this add-on ideated by AI?"
 
 
 - type: checkbox

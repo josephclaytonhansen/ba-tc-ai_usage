@@ -2,7 +2,7 @@
   "name": "Addon AI Metric",
   "nodes": [
     {
-      "id": "e2906201-1506-4b28-9263-52e14a142611",
+      "id": "facbb88f-15a0-487d-a769-3176bcc4a994",
       "type": "action:code",
       "typeVersion": "1.0",
       "name": "Code",
@@ -22,12 +22,12 @@
       "onError": "stopWorkflow"
     },
     {
-      "id": "e6087a81-f5aa-4029-a7d7-86cf3f01eb1d",
+      "id": "c2e6fac9-add5-4d20-ade8-f69ec743d643",
       "type": "action:post",
       "typeVersion": "1.0",
       "name": "Post",
       "parameters": {
-        "raw": "={{ $(\"Post created\").first().json.user.username }} self-reported the following AI usage metrics for this add-on:\nCommunication: {{ $json.metrics_communications }}\nProduct: {{ $json.metrics_product }}\nQuality Check: {{ $json.metrics_quality_check }}\nEthical Concerns: {{ $json.metrics_ethical_concerns }}\n\nSee our AI usage metrics guide for more information. ",
+        "raw": "={{ $(\"Post created\").first().json.user.username }} self-reported the following AI usage metrics for this add-on:\n🟡 Communication: {{ $json.metrics_communications }}\n🔵 Product: {{ $json.metrics_product }}\n🟢 Quality Check: {{ $json.metrics_quality_check }}\n🔴 Ethical Concerns: {{ $json.metrics_ethical_concerns }}\n\nUsage metrics are 0 to 5 (higher number = more AI used).\n\nSee our <a href = \"https://blenderartists.org/t/ai-usage-metrics-faq/1659022/1\">AI usage metrics FAQ</a> for more information. ",
         "order": "latest",
         "status": "any",
         "whisper": false,
@@ -51,7 +51,7 @@
       "onError": "continueRegularOutput"
     },
     {
-      "id": "d7c05de7-2532-4010-981c-32a11218c81c",
+      "id": "1fa5a13e-75b9-41b8-9d0f-b3cc8105c4cf",
       "type": "action:post",
       "typeVersion": "1.0",
       "name": "Post 1",
@@ -76,7 +76,7 @@
       "alwaysOutputData": false
     },
     {
-      "id": "6dab01b3-18de-4eed-b911-596b89f375a6",
+      "id": "a8c25185-62ce-4746-be51-734461e63d8b",
       "type": "trigger:post_created",
       "typeVersion": "1.0",
       "name": "Post created",
@@ -85,7 +85,8 @@
         "topic_ids": [],
         "topic_type": "topics",
         "category_ids": [
-          13
+          13,
+          50
         ],
         "include_subcategories": true
       },
@@ -100,7 +101,7 @@
       "alwaysOutputData": true
     },
     {
-      "id": "ced3c88a-e9d1-487f-807c-144edc723ab8",
+      "id": "a98c20d9-8806-48ec-93db-61435af55c22",
       "type": "condition:filter",
       "typeVersion": "1.0",
       "name": "Filter",
@@ -176,6 +177,30 @@
       "key": "original_post_content",
       "description": "",
       "variable_type": "string",
+      "type_options": {}
+    },
+    {
+      "key": "metrics_management",
+      "description": "",
+      "variable_type": "integer",
+      "type_options": {}
+    },
+    {
+      "key": "metrics_mitigation",
+      "description": "",
+      "variable_type": "integer",
+      "type_options": {}
+    },
+    {
+      "key": "metrics_creation",
+      "description": "",
+      "variable_type": "integer",
+      "type_options": {}
+    },
+    {
+      "key": "metrics_writing",
+      "description": "",
+      "variable_type": "integer",
       "type_options": {}
     },
     {
